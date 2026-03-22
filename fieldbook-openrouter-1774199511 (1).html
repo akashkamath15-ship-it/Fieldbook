@@ -1,0 +1,1107 @@
+<!DOCTYPE html><!-- v1773970040 -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fieldbook — Species Identifier</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/spark-md5/3.0.2/spark-md5.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-50:#EAF3DE;--green-600:#3B6D11;--green-800:#27500A;
+  --blue-50:#E6F1FB;--blue-100:#B5D4F4;--blue-600:#185FA5;--blue-800:#0C447C;
+  --amber-50:#FAEEDA;--amber-600:#854F0B;--amber-800:#633806;
+  --coral-50:#FAECE7;--coral-600:#993C1D;--coral-800:#712B13;
+  --red-50:#FCEBEB;--red-600:#A32D2D;
+  --gray-50:#F1EFE8;--gray-600:#5F5E5A;
+  --teal-200:#9FE1CB;
+  --bg:#F7F5F0;--surface:#fff;--surface2:#F0EDE6;
+  --border:rgba(0,0,0,0.1);--border-md:rgba(0,0,0,0.18);
+  --text:#1C1B18;--muted:#6B6960;--hint:#9E9C94;
+  --r:10px;--rl:16px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:16px;}
+header{background:var(--surface);border-bottom:0.5px solid var(--border);padding:1.25rem 2rem;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10;}
+.logo-mark{width:38px;height:38px;background:var(--green-50);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.logo-text{font-family:'Lora',serif;font-size:20px;font-weight:500;letter-spacing:-0.02em;}
+.logo-sub{font-size:13px;color:var(--muted);margin-left:auto;}
+main{max-width:720px;margin:0 auto;padding:2.5rem 1.5rem 4rem;}
+.hero{margin-bottom:2rem;animation:fadeUp 0.5s ease both;}
+.hero h1{font-family:'Lora',serif;font-size:32px;font-weight:500;line-height:1.3;margin-bottom:6px;}
+.hero p{font-size:16px;color:var(--muted);line-height:1.6;}
+.card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--rl);padding:1.5rem;animation:fadeUp 0.5s 0.1s ease both;}
+.pill-toggle{display:flex;gap:6px;background:var(--surface2);padding:4px;border-radius:24px;width:fit-content;margin-bottom:1.25rem;}
+.pill-btn{padding:8px 20px;font-size:14px;font-weight:500;border-radius:20px;border:none;background:transparent;color:var(--muted);cursor:pointer;transition:all 0.18s;display:flex;align-items:center;gap:6px;font-family:'DM Sans',sans-serif;}
+.pill-btn.active{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,0.1);}
+.mode-row{display:flex;gap:8px;margin-bottom:1.1rem;}
+.mode-btn{flex:1;padding:11px;border-radius:var(--r);border:0.5px solid var(--border-md);background:var(--surface);color:var(--muted);font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:7px;}
+.mode-btn:hover{background:var(--surface2);}
+.mode-btn.active{background:var(--surface2);color:var(--text);border-color:rgba(0,0,0,0.26);}
+.panel{display:none;}
+.panel.on{display:block;}
+textarea{width:100%;min-height:88px;resize:vertical;font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;padding:12px 14px;border-radius:var(--r);border:0.5px solid var(--border-md);background:var(--surface);color:var(--text);outline:none;transition:border-color 0.15s;}
+textarea:focus{border-color:rgba(0,0,0,0.36);}
+textarea::placeholder{color:var(--hint);}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.chip{font-size:13px;padding:6px 14px;background:var(--surface2);border:0.5px solid var(--border);border-radius:20px;cursor:pointer;color:var(--muted);transition:all 0.15s;font-family:'DM Sans',sans-serif;}
+.chip:hover{border-color:var(--border-md);color:var(--text);}
+.drop-zone{border:1.5px dashed var(--border-md);border-radius:var(--rl);padding:2.25rem 1.5rem;text-align:center;cursor:pointer;transition:all 0.18s;}
+.drop-zone:hover,.drop-zone.over{border-color:rgba(0,0,0,0.36);background:var(--surface2);}
+.dz-icon{font-size:40px;margin-bottom:10px;}
+.dz-title{font-size:16px;font-weight:500;margin-bottom:4px;}
+.dz-sub{font-size:14px;color:var(--muted);}
+.dz-btns{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap;}
+.dz-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 22px;background:var(--surface);border:0.5px solid var(--border-md);border-radius:var(--r);font-size:14px;font-weight:500;cursor:pointer;color:var(--text);font-family:'DM Sans',sans-serif;transition:background 0.15s;text-decoration:none;}
+.dz-btn:hover{background:var(--surface2);}
+.preview-wrap{position:relative;border-radius:var(--rl);overflow:hidden;border:0.5px solid var(--border);}
+.preview-wrap img{width:100%;max-height:340px;object-fit:contain;display:block;background:var(--surface2);}
+.preview-x{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,0.52);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;}
+.preview-x:hover{background:rgba(0,0,0,0.74);}
+.preview-note{font-size:13px;color:var(--muted);margin-top:8px;display:flex;align-items:center;gap:5px;}
+.go-btn{display:inline-flex;align-items:center;gap:8px;margin-top:1rem;padding:11px 26px;background:var(--text);color:var(--bg);border:none;border-radius:var(--r);font-size:15px;font-weight:500;cursor:pointer;transition:opacity 0.15s,transform 0.1s;font-family:'DM Sans',sans-serif;}
+.go-btn:hover{opacity:0.88;}
+.go-btn:active{transform:scale(0.98);}
+.go-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none;}
+.loading{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:15px;padding:1.25rem 0;}
+.dot{width:7px;height:7px;border-radius:50%;animation:pulse 1.2s ease-in-out infinite;}
+.dot.g{background:var(--green-600);}
+.dot.b{background:var(--blue-600);}
+.dot:nth-child(2){animation-delay:.2s;}
+.dot:nth-child(3){animation-delay:.4s;}
+@keyframes pulse{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.err{font-size:14px;color:var(--red-600);padding:.875rem 1rem;background:var(--red-50);border-radius:var(--r);margin-top:1rem;}
+.result{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--rl);padding:1.5rem;margin-top:1.5rem;animation:fadeUp 0.4s ease both;}
+.sp-head{display:flex;gap:14px;align-items:flex-start;padding-bottom:1.25rem;border-bottom:0.5px solid var(--border);margin-bottom:1.25rem;}
+.sp-icon{width:80px;height:80px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:36px;flex-shrink:0;}
+.sp-icon.pl{background:var(--green-50);}
+.sp-icon.an{background:var(--blue-50);}
+.sp-thumb{width:80px;height:80px;border-radius:14px;object-fit:cover;flex-shrink:0;border:0.5px solid var(--border);}
+.sp-hero{width:calc(100% + 3rem);margin:-1.5rem -1.5rem 1.25rem;border-radius:var(--rl) var(--rl) 0 0;overflow:hidden;height:260px;position:relative;}
+.sp-hero img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;top:0;left:0;}
+.sp-hero-credit{position:absolute;bottom:6px;right:8px;font-size:10px;color:rgba(255,255,255,0.75);font-family:'DM Sans',sans-serif;text-shadow:0 1px 3px rgba(0,0,0,0.5);}
+.ttag{display:inline-flex;align-items:center;font-size:12px;font-weight:500;padding:3px 10px;border-radius:20px;margin-bottom:4px;}
+.ttag.pl{background:var(--green-50);color:var(--green-800);}
+.ttag.an{background:var(--blue-50);color:var(--blue-800);}
+.sp-name{font-family:'Lora',serif;font-size:22px;font-weight:500;line-height:1.2;}
+.sp-sci{font-family:'Lora',serif;font-size:15px;font-style:italic;color:var(--muted);margin-top:3px;}
+.rbadge{display:inline-flex;align-items:center;font-size:13px;font-weight:500;padding:4px 12px;border-radius:20px;margin-top:8px;}
+.rscore{font-size:13px;color:var(--muted);margin-left:8px;}
+.rbar-track{height:8px;border-radius:4px;background:var(--surface2);overflow:hidden;margin:10px 0 5px;}
+.rbar-fill{height:100%;border-radius:4px;transition:width .7s cubic-bezier(.4,0,.2,1);}
+.rlabels{display:flex;justify-content:space-between;margin-bottom:1rem;}
+.rlbl{font-size:11px;color:var(--hint);}
+.iucn-note{font-size:14px;color:var(--muted);line-height:1.55;margin-bottom:1.25rem;}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:1rem;}
+.sblock{background:var(--surface2);border-radius:var(--r);padding:11px 13px;}
+.slabel{font-size:11px;font-weight:500;color:var(--hint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
+.sval{font-size:16px;font-weight:500;color:var(--text);}
+.trendchip{font-size:12px;font-weight:500;padding:3px 10px;border-radius:20px;display:inline-block;margin-top:4px;}
+.td{background:var(--red-50);color:var(--red-600);}
+.ts{background:var(--green-50);color:var(--green-600);}
+.ti{background:#E1F5EE;color:#0F6E56;}
+.tu{background:var(--gray-50);color:var(--gray-600);}
+.threats-wrap{margin-bottom:1rem;}
+.sec-lbl{font-size:12px;font-weight:500;color:var(--hint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px;}
+.tchip{font-size:12px;padding:4px 10px;background:var(--surface2);border:0.5px solid var(--border);border-radius:20px;color:var(--muted);display:inline-block;margin:2px 3px 0 0;}
+.igrid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem;}
+.iblock{background:var(--surface2);border-radius:var(--r);padding:11px 13px;}
+.ilabel{font-size:11px;font-weight:500;color:var(--hint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
+.ival{font-size:14px;color:var(--text);line-height:1.4;}
+.predators-wrap{margin-bottom:1rem;}
+.pchip{font-size:12px;padding:4px 10px;background:#FAECE7;border:0.5px solid #F0997B;border-radius:20px;color:#712B13;display:inline-block;margin:2px 3px 0 0;}
+.taxon-table{width:100%;border-collapse:collapse;margin-bottom:1rem;}
+.taxon-table tr{border-bottom:0.5px solid var(--border);}
+.taxon-table tr:last-child{border-bottom:none;}
+.taxon-table td{padding:8px 12px;font-size:14px;}
+.taxon-table td:first-child{width:100px;font-size:11px;font-weight:500;color:var(--hint);text-transform:uppercase;letter-spacing:.06em;}
+.taxon-table td:last-child{color:var(--text);font-style:italic;}
+.taxon-wrap{background:var(--surface2);border-radius:var(--r);margin-bottom:1rem;overflow:hidden;}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:10px;}
+.citem{background:var(--surface2);border-radius:var(--r);padding:11px 12px;}
+.cicon{font-size:20px;margin-bottom:6px;}
+.cname{font-size:12px;color:var(--muted);}
+.cdetail{font-size:13px;font-weight:500;color:var(--text);margin-top:2px;}
+.ctip{padding:12px 15px;border-radius:0 var(--r) var(--r) 0;background:var(--surface2);font-size:14px;color:var(--muted);line-height:1.6;}
+.ctip.pl{border-left:2px solid var(--teal-200);}
+.ctip.an{border-left:2px solid var(--blue-100);}
+.divider{height:0.5px;background:var(--border);margin:1.25rem 0;}
+.sources-wrap{margin-top:1rem;}
+.source-link{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--surface2);border-radius:var(--r);margin-bottom:6px;text-decoration:none;color:var(--text);font-size:14px;border:0.5px solid var(--border);transition:background 0.15s;}
+.source-link:hover{background:#E8E5DE;}
+.source-link-name{font-weight:500;flex:1;}
+.source-link-type{font-size:12px;color:var(--muted);}
+.cam-overlay{display:none;position:fixed;inset:0;background:#000;z-index:1000;flex-direction:column;align-items:center;justify-content:center;}
+.cam-overlay.on{display:flex;}
+.cam-overlay video{width:100%;max-width:600px;border-radius:var(--r);}
+.cam-controls{display:flex;gap:16px;margin-top:20px;align-items:center;}
+.cam-snap{width:64px;height:64px;border-radius:50%;background:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.cam-snap:hover{background:#eee;}
+.cam-cancel{padding:10px 20px;background:transparent;border:1px solid rgba(255,255,255,0.4);border-radius:var(--r);color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;}
+.cam-cancel:hover{background:rgba(255,255,255,0.1);}
+.cam-error{color:#ff6b6b;font-size:13px;margin-top:12px;text-align:center;padding:0 20px;}
+@media(max-width:520px){
+  main{padding:1.5rem 1rem 3rem;}
+  .sgrid{grid-template-columns:1fr 1fr;}
+  .sgrid .sblock:last-child{grid-column:span 2;}
+  .dz-btns{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<div style="background:#1a1a3a;color:#aaaadd;text-align:center;padding:8px 16px;font-size:12px;">✨ <strong>100% Free!</strong> Powered by OpenRouter — get your free key at <a href="https://openrouter.ai/settings/keys" target="_blank" style="color:#88aaff;">openrouter.ai/settings/keys</a> · No credit card · Works in browser · Deploy on GitHub Pages for real species photos</div><header>
+  <div class="logo-mark">🌿</div>
+  <span class="logo-text">Fieldbook</span>
+  <span class="logo-sub">Species Identifier</span>
+</header>
+<div id="apiKeyBanner" style="background:#1a1a2e;border-bottom:1px solid rgba(255,255,255,0.08);padding:8px 2rem;display:flex;align-items:center;gap:12px;">
+  <span style="font-size:13px;color:#aaa;white-space:nowrap;">🔑 OpenRouter Key (free):</span>
+  <input id="apiKeyInput" type="password" placeholder="sk-or-v1-..." 
+    style="flex:1;max-width:340px;padding:6px 10px;border-radius:6px;border:1px solid #444;background:#0a0a18;color:#eee;font-size:13px;font-family:monospace;"
+    oninput="localStorage.setItem('or_apikey',this.value); document.getElementById('apiKeyStatus').textContent=this.value?'Key saved ✓':''">
+  <a href="https://openrouter.ai/settings/keys" target="_blank" style="font-size:12px;color:#88aaff;white-space:nowrap;">Get free key →</a>
+  <span id="apiKeyStatus" style="font-size:12px;color:#888;"></span>
+</div>
+<script>
+(function(){
+  const k = localStorage.getItem('or_apikey');
+  if(k){ document.getElementById('apiKeyInput').value=k; document.getElementById('apiKeyStatus').textContent='Key saved ✓'; }
+})();
+</script>
+
+<main>
+  <div class="hero">
+    <h1>Identify any species</h1>
+    <p>Take a photo, upload an image, or describe a plant or animal to get its rarity, conservation status, native range, and care guide.</p>
+  </div>
+
+  <div class="card">
+    <div class="pill-toggle">
+      <button class="pill-btn active" id="btn-plant" onclick="setType('plant')">
+        <span style="font-size:15px;">🌿</span> Plant
+      </button>
+      <button class="pill-btn" id="btn-animal" onclick="setType('animal')">
+        <span style="font-size:15px;">🐾</span> Animal
+      </button>
+    </div>
+
+    <div class="mode-row">
+      <button class="mode-btn active" id="mode-photo" onclick="setMode('photo')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        Photo
+      </button>
+      <button class="mode-btn" id="mode-text" onclick="setMode('text')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+        Describe
+      </button>
+    </div>
+
+    <div class="panel on" id="panel-photo">
+      <div id="dropZone" class="drop-zone"
+        ondragover="event.preventDefault();this.classList.add('over')"
+        ondragleave="this.classList.remove('over')"
+        ondrop="onDrop(event)"
+        onclick="document.getElementById('fileInput').click()">
+        <div class="dz-icon">📷</div>
+        <div class="dz-title">Upload or take a photo</div>
+        <div class="dz-sub">Drag and drop, or use the buttons below</div>
+        <div class="dz-btns" onclick="event.stopPropagation()">
+          <label class="dz-btn" for="fileInput">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Upload photo
+          </label>
+          <button class="dz-btn" onclick="openCamera()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Take photo
+          </button>
+        </div>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="onFileSelected(event)">
+      <div id="previewArea" style="display:none;margin-top:12px;">
+        <div class="preview-wrap">
+          <img id="previewImg" src="" alt="Preview">
+          <button class="preview-x" onclick="clearPhoto()">✕</button>
+        </div>
+        <p class="preview-note">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Photo ready — hit identify below
+        </p>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-text">
+      <textarea id="speciesInput" placeholder="e.g. A tall cactus with thick ribbed columns, found in the desert, with waxy yellow flowers..."></textarea>
+      <div class="chips" id="chipsRow"></div>
+    </div>
+
+    <div>
+      <button class="go-btn" id="goBtn" onclick="identify()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <span id="goLabel">Identify plant</span>
+      </button>
+    </div>
+
+    <div id="loadingDiv" style="display:none" class="loading">
+      <div class="dot g" id="d1"></div><div class="dot g" id="d2"></div><div class="dot g" id="d3"></div>
+      <span id="loadingTxt">Identifying...</span>
+    </div>
+  </div>
+
+  <div id="errDiv" style="display:none" class="err"></div>
+  <div id="resultDiv" style="display:none"></div>
+</main>
+
+<!-- Camera overlay -->
+<div class="cam-overlay" id="camOverlay">
+  <video id="camVideo" autoplay playsinline muted style="width:100%;max-width:600px;border-radius:10px;"></video>
+  <canvas id="camCanvas" style="display:none;"></canvas>
+  <div class="cam-controls">
+    <button class="cam-cancel" onclick="closeCamera()">Cancel</button>
+    <button class="cam-snap" onclick="snapPhoto()" title="Take photo">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1C1B18" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+    </button>
+    <div style="width:80px;"></div>
+  </div>
+  <div class="cam-error" id="camError"></div>
+</div>
+
+<script>
+let cType='plant', cMode='photo', imgB64=null, imgMime=null;
+let camStream=null;
+
+// Preload all map assets on page open so map is instant after identify
+
+
+// Load map assets once on page open and cache
+
+
+
+const PE=[
+  {l:'Purple orchid',t:'Small purple orchid with spotted petals, grows in tropical forests'},
+  {l:'Golden cactus',t:'Large round cactus with golden spines, very slow growing'},
+  {l:'Venus flytrap',t:'Venus flytrap with red traps, found in boggy wetlands of North Carolina'},
+  {l:'Japanese maple',t:'Japanese maple with deeply lobed red leaves, ornamental garden tree'},
+];
+const AE=[
+  {l:'Snow leopard',t:'Large spotted cat with thick fur and a long tail, lives in cold mountain ranges of Central Asia'},
+  {l:'Axolotl',t:'Small amphibian with feathery external gills, pink or dark, native to Mexico, permanently aquatic'},
+  {l:'Amur leopard',t:'Critically endangered spotted big cat from the Russian Far East, very few remain in the wild'},
+  {l:'Monarch butterfly',t:'Orange and black butterfly that migrates thousands of miles, found in North America'},
+];
+
+function renderChips(){
+  const arr=cType==='plant'?PE:AE;
+  document.getElementById('chipsRow').innerHTML=arr.map(e=>
+    `<span class="chip" onclick="setEx('${e.t.replace(/'/g,"\\'")}')"> ${e.l}</span>`
+  ).join('');
+}
+
+function setType(t){
+  cType=t;
+  document.getElementById('btn-plant').classList.toggle('active',t==='plant');
+  document.getElementById('btn-animal').classList.toggle('active',t==='animal');
+  document.getElementById('goLabel').textContent=t==='plant'?'Identify plant':'Identify animal';
+  document.getElementById('loadingTxt').textContent=t==='plant'?'Identifying plant...':'Identifying animal...';
+  const dc=t==='plant'?'g':'b';
+  ['d1','d2','d3'].forEach(id=>document.getElementById(id).className='dot '+dc);
+  document.getElementById('speciesInput').placeholder=t==='plant'
+    ?'e.g. A tall cactus with thick ribbed columns, found in the desert...'
+    :'e.g. A large spotted cat with a long tail, found in snowy mountain ranges...';
+  document.getElementById('resultDiv').style.display='none';
+  document.getElementById('errDiv').style.display='none';
+  renderChips();
+}
+
+function setMode(m){
+  cMode=m;
+  document.getElementById('mode-photo').classList.toggle('active',m==='photo');
+  document.getElementById('mode-text').classList.toggle('active',m==='text');
+  document.getElementById('panel-photo').classList.toggle('on',m==='photo');
+  document.getElementById('panel-text').classList.toggle('on',m==='text');
+}
+
+function setEx(t){
+  document.getElementById('speciesInput').value=t;
+  setMode('text');
+}
+
+function onFileSelected(e){const f=e.target.files[0];if(!f)return;loadFile(f);e.target.value='';}
+
+async function openCamera(){
+  const overlay=document.getElementById('camOverlay');
+  const video=document.getElementById('camVideo');
+  const errEl=document.getElementById('camError');
+  errEl.textContent='';
+  overlay.classList.add('on');
+  try{
+    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+    video.srcObject=camStream;
+  }catch(err){
+    errEl.textContent='Camera access denied or not available. Please allow camera permissions and try again.';
+  }
+}
+
+function closeCamera(){
+  if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}
+  document.getElementById('camOverlay').classList.remove('on');
+  document.getElementById('camVideo').srcObject=null;
+}
+
+function snapPhoto(){
+  const video=document.getElementById('camVideo');
+  const canvas=document.getElementById('camCanvas');
+  canvas.width=video.videoWidth;
+  canvas.height=video.videoHeight;
+  canvas.getContext('2d').drawImage(video,0,0);
+  const dataUrl=canvas.toDataURL('image/jpeg',0.92);
+  imgB64=dataUrl.split(',')[1];
+  imgMime='image/jpeg';
+  document.getElementById('previewImg').src=dataUrl;
+  document.getElementById('previewArea').style.display='block';
+  document.getElementById('dropZone').style.display='none';
+  closeCamera();
+}
+
+function onDrop(e){
+  e.preventDefault();
+  document.getElementById('dropZone').classList.remove('over');
+  const f=e.dataTransfer.files[0];
+  if(f&&f.type.startsWith('image/'))loadFile(f);
+}
+function loadFile(f){
+  imgMime=f.type||'image/jpeg';
+  const r=new FileReader();
+  r.onload=ev=>{
+    imgB64=ev.target.result.split(',')[1];
+    document.getElementById('previewImg').src=ev.target.result;
+    document.getElementById('previewArea').style.display='block';
+    document.getElementById('dropZone').style.display='none';
+  };
+  r.readAsDataURL(f);
+}
+function clearPhoto(){
+  imgB64=null;imgMime=null;
+  document.getElementById('previewImg').src='';
+  document.getElementById('previewArea').style.display='none';
+  document.getElementById('dropZone').style.display='block';
+}
+
+renderChips();
+
+const RC={
+  "Least Concern":         {b:"#639922",bg:"#EAF3DE",c:"#27500A"},
+  "Near Threatened":       {b:"#BA7517",bg:"#FAEEDA",c:"#633806"},
+  "Vulnerable":            {b:"#EF9F27",bg:"#FAEEDA",c:"#854F0B"},
+  "Endangered":            {b:"#D85A30",bg:"#FAECE7",c:"#712B13"},
+  "Critically Endangered": {b:"#E24B4A",bg:"#FCEBEB",c:"#791F1F"},
+  "Extinct in the Wild":   {b:"#A32D2D",bg:"#FCEBEB",c:"#501313"},
+  "Extinct":               {b:"#444441",bg:"#F1EFE8",c:"#2C2C2A"},
+  "Data Deficient":        {b:"#888780",bg:"#F1EFE8",c:"#444441"},
+};
+
+function tc(t){
+  const s=(t||'').toLowerCase();
+  if(s.includes('declin'))return 'td';
+  if(s.includes('increas')||s.includes('grow'))return 'ti';
+  if(s.includes('stable'))return 'ts';
+  return 'tu';
+}
+
+const PS=`You are a botanist expert. The user may send a photo or a text description of a plant. Identify it and return ONLY a JSON object, no markdown, no preamble:
+{"commonName":"","scientificName":"","emoji":"single plant emoji","taxonomy":{"domain":"","kingdom":"","phylum":"","class":"","order":"","family":"","genus":"","species":""},"iucnStatus":"Least Concern|Near Threatened|Vulnerable|Endangered|Critically Endangered|Extinct in the Wild|Extinct|Data Deficient","iucnNote":"1 sentence","rarityScore":number,"rarityJustification":"1 sentence explaining the precise score","wildPopulation":"e.g. ~50,000 or <250 or Unknown","populationTrend":"Declining|Stable|Increasing|Unknown","endemicTo":"region or Widespread","threatsCount":integer,"threats":["threat1","threat2"],"predators":["predator1","predator2"],"nativeRegion":"","habitat":"","ancestors":[{"rank":"Order|Class|Phylum","name":"taxon name","timeAgo":"e.g. 300 mya","note":"1 fact"}],"relatedSpecies":[{"name":"common name","scientificName":"scientific name","relation":"Same genus|Same family","note":"1 short distinguishing fact","emoji":"single emoji","wikiFile":"exact Wikimedia Commons filename"}],"mapRegions":[{"name":"region name","lat":number,"lng":number,"radiusKm":number}],"sources":[{"name":"source name","url":"full https url","type":"Database|Journal|Organization"}],"careItems":[{"icon":"emoji","name":"label","detail":"short value"}],"careTip":"2-3 sentences","wikiFile":"exact Wikimedia Commons filename e.g. Dionaea_muscipula_ne1.jpg","treeNodes":[{"rank":"","name":"","timeAgo":"","siblings":[{"name":"","scientificName":"","wikiFile":"","emoji":""}]}]}
+rarityScore: precise decimal 0.0–100.0, one decimal place, not a round number. mapRegions: YOU MUST return EXACTLY 3 to 5 objects — never fewer. Each point is a centre of the species natural habitat in that area. radiusKm = the radius in km of the habitat patch centered on that point (e.g. 200 for a small local range, 800 for a large regional range, 1500 for a continent-scale range). Pick spread-out points covering the full natural range. NEVER fewer than 3 entries. sources: 3-4 real verifiable sources with accurate URLs. 5 careItems: water,light,soil,temperature,unique tip. wikiFile: the exact filename of a real photo of this species on Wikimedia Commons — just the filename like "Dionaea_muscipula_ne1.jpg", not the full URL. ancestors: 3 ancestor groups going back in evolutionary time (Order → Class → Phylum level), oldest last. relatedSpecies: return exactly 8 well-known related species (same genus first, then same family). Famous species only — ones a general audience would recognise. wikiFile for each: exact Wikimedia Commons filename.
+treeNodes: Build a full evolutionary tree from this species all the way to humans. Return an array of nodes. Each node = one clade/branching point. Format: [{"rank":"Species|Genus|Family|Order|Class|Phylum|Kingdom","name":"clade name","timeAgo":"e.g. 65 mya","siblings":[{"name":"common name","scientificName":"scientific name","wikiFile":"Wikimedia_filename.jpg","emoji":"🌿"}]}]. Start with the identified species, then walk up through every rank (Genus → Family → Order → Class → Phylum → Kingdom → Domain), at each step listing 2-4 famous sibling species that share that ancestor but diverged at that point. End with LUCA (last universal common ancestor). This creates a full scrollable tree of life. Return ONLY JSON.`;
+
+const AS=`You are a wildlife biologist expert. The user may send a photo or a text description of an animal. Identify it and return ONLY a JSON object, no markdown, no preamble:
+{"commonName":"","scientificName":"","emoji":"single animal emoji","taxonomy":{"domain":"","kingdom":"","phylum":"","class":"","order":"","family":"","genus":"","species":""},"iucnStatus":"Least Concern|Near Threatened|Vulnerable|Endangered|Critically Endangered|Extinct in the Wild|Extinct|Data Deficient","iucnNote":"1 sentence","rarityScore":number,"rarityJustification":"1 sentence explaining the precise score","wildPopulation":"e.g. ~3,900 or <100 or Unknown","populationTrend":"Declining|Stable|Increasing|Unknown","endemicTo":"region or Widespread","threatsCount":integer,"threats":["threat1","threat2"],"predators":["predator1","predator2"],"nativeRange":"","habitat":"","diet":"","lifespan":"","size":"","ancestors":[{"rank":"Order|Class|Phylum","name":"taxon name","timeAgo":"e.g. 300 mya","note":"1 fact"}],"relatedSpecies":[{"name":"common name","scientificName":"scientific name","relation":"Same genus|Same family","note":"1 short distinguishing fact","emoji":"single emoji","wikiFile":"exact Wikimedia Commons filename"}],"mapRegions":[{"name":"region name","lat":number,"lng":number,"radiusKm":number}],"sources":[{"name":"source name","url":"full https url","type":"Database|Journal|Organization"}],"careItems":[{"icon":"emoji","name":"label","detail":"short value"}],"careTip":"2-3 sentences about keeping or coexisting with this animal","wikiFile":"exact Wikimedia Commons filename e.g. Panthera_leo_lying.jpg","treeNodes":[{"rank":"","name":"","timeAgo":"","siblings":[{"name":"","scientificName":"","wikiFile":"","emoji":""}]}]}
+rarityScore: precise decimal 0.0–100.0, one decimal place, not a round number. mapRegions: YOU MUST return EXACTLY 3 to 5 objects — never fewer. Each point is a centre of the species natural habitat in that area. radiusKm = the radius in km of the habitat patch centered on that point (e.g. 200 for a small local range, 800 for a large regional range, 1500 for a continent-scale range). Pick spread-out points covering the full natural range. NEVER fewer than 3 entries. sources: 3-4 real verifiable sources with accurate URLs. 5 careItems relevant to species. wikiFile: the exact filename of a real photo of this species on Wikimedia Commons — just the filename like "Panthera_leo_lying.jpg", not the full URL. ancestors: 3 ancestor groups going back in evolutionary time (Order → Class → Phylum level), oldest last. relatedSpecies: return exactly 8 well-known related species (same genus first, then same family). Famous species only — ones a general audience would recognise. wikiFile for each: exact Wikimedia Commons filename.
+treeNodes: Build a full evolutionary tree from this species all the way to humans. Return an array of nodes. Each node = one clade/branching point. Format: [{"rank":"Species|Genus|Family|Order|Class|Phylum|Kingdom","name":"clade name","timeAgo":"e.g. 65 mya","siblings":[{"name":"common name","scientificName":"scientific name","wikiFile":"Wikimedia_filename.jpg","emoji":"🌿"}]}]. Start with the identified species, then walk up through every rank (Genus → Family → Order → Class → Phylum → Kingdom → Domain), at each step listing 2-4 famous sibling species that share that ancestor but diverged at that point. End with LUCA (last universal common ancestor). This creates a full scrollable tree of life. Return ONLY JSON.`;
+
+async function identify(){
+  const isPhoto=cMode==='photo';
+  const txt=document.getElementById('speciesInput').value.trim();
+  if(isPhoto&&!imgB64){showErr('Please upload or take a photo first.');return;}
+  if(!isPhoto&&!txt){showErr('Please enter a description.');return;}
+
+  const btn=document.getElementById('goBtn');
+  btn.disabled=true;
+  document.getElementById('loadingDiv').style.display='flex';
+  document.getElementById('resultDiv').style.display='none';
+  document.getElementById('errDiv').style.display='none';
+
+  const userContent=isPhoto
+    ?[{type:'image',source:{type:'base64',media_type:imgMime,data:imgB64}},
+      {type:'text',text:`Identify this ${cType} from the photo and return the JSON.`}]
+    :txt;
+
+  try{
+    const orKey = localStorage.getItem('or_apikey') || '';
+    if (!orKey) { showErr('Please enter your free OpenRouter API key above. Get one at openrouter.ai/settings/keys'); return; }
+    const systemPrompt = cType==='plant' ? PS : AS;
+
+    // Build messages — OpenRouter uses OpenAI format with CORS support
+    let messages;
+    if (isPhoto && imgB64) {
+      messages = [
+        {role:'system', content: systemPrompt},
+        {role:'user', content:[
+          {type:'image_url', image_url:{url:'data:'+imgMime+';base64,'+imgB64}},
+          {type:'text', text:'Identify this '+cType+' from the photo and return the JSON.'}
+        ]}
+      ];
+    } else {
+      messages = [
+        {role:'system', content: systemPrompt},
+        {role:'user', content: typeof userContent==='string' ? userContent : 'Identify this '+cType+' and return the JSON.'}
+      ];
+    }
+
+    const resp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer '+orKey,
+        'HTTP-Referer': window.location.href,
+        'X-Title': 'Fieldbook Species Identifier'
+      },
+      body: JSON.stringify({
+        model: isPhoto ? 'meta-llama/llama-3.2-11b-vision-instruct:free' : 'meta-llama/llama-3.3-70b-instruct:free',
+        messages: messages,
+        max_tokens: 6000
+      })
+    });
+    const data = await resp.json();
+    if (data.error) { showErr('OpenRouter error: '+data.error.message); return; }
+    const raw = (data.choices||[]).map(c=>c.message?.content||'').join('');
+    let sp;
+    try{
+      sp=JSON.parse(raw.replace(/```json|```/g,'').trim());
+      console.log('[Fieldbook] relatedSpecies:', sp.relatedSpecies);
+    }catch(parseErr){
+      showErr('Could not parse response. Raw: '+raw.slice(0,200));
+      return;
+    }
+    const cfg=RC[sp.iucnStatus]||RC["Data Deficient"];
+    const isA=cType==='animal';
+
+    const score=parseFloat(sp.rarityScore)||0;
+    const scoreDisplay=score.toFixed(1);
+    const barPct=Math.min(score,100);
+
+    const photoSrc = isPhoto ? document.getElementById('previewImg').src : null;
+    if (photoSrc) window._identifiedPhotoSrc = photoSrc;
+    else window._identifiedPhotoSrc = null;
+    const fallbackEmoji = sp.emoji || '🌿';
+    const heroId = 'hero_' + Math.random().toString(36).slice(2);
+    // Show emoji placeholder; real photo injected after DOM ready
+    const heroHtml = photoSrc
+      ? `<div class="sp-hero"><img src="${photoSrc}" alt="${sp.commonName}" style="width:100%;height:100%;object-fit:cover;display:block;position:absolute;top:0;left:0;"></div>`
+      : `<div class="sp-hero" id="${heroId}" style="background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:72px;">${fallbackEmoji}</div>`;
+    const iconHtml = `<div class="sp-icon ${isA?'an':'pl'}" style="width:44px;height:44px;font-size:24px;border-radius:10px;">${fallbackEmoji}</div>`;
+
+    const threats=(sp.threats||[]).map(t=>`<span class="tchip">${t}</span>`).join('');
+    const predators=(sp.predators||[]).map(p=>`<span class="pchip">${p}</span>`).join('');
+
+    const animalExtra=isA?`
+      <div class="sgrid">
+        <div class="sblock"><div class="slabel">Diet</div><div class="sval" style="font-size:13px">${sp.diet||'—'}</div></div>
+        <div class="sblock"><div class="slabel">Lifespan</div><div class="sval" style="font-size:13px">${sp.lifespan||'—'}</div></div>
+        <div class="sblock"><div class="slabel">Size</div><div class="sval" style="font-size:13px">${sp.size||'—'}</div></div>
+      </div>`:'';
+
+    const regionLabel=isA?'Native range':'Native region';
+    const regionVal=isA?(sp.nativeRange||'—'):(sp.nativeRegion||'—');
+
+    document.getElementById('resultDiv').innerHTML=`
+      <div class="result">
+        ${heroHtml}
+        <div class="sp-head">
+          ${iconHtml}
+          <div style="flex:1;min-width:0">
+            <div><span class="ttag ${isA?'an':'pl'}">${isA?(sp.taxonomy?.class||sp.class||'Animal'):'Plant'}</span></div>
+            <div class="sp-name">${sp.commonName}</div>
+            <div class="sp-sci">${sp.scientificName}</div>
+            <div style="display:flex;align-items:center;flex-wrap:wrap">
+              <span class="rbadge" style="background:${cfg.bg};color:${cfg.c}">${sp.iucnStatus}</span>
+              <span class="rscore">Rarity score: ${scoreDisplay}/100</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rbar-track"><div class="rbar-fill" style="width:${barPct}%;background:${cfg.b}"></div></div>
+        <div class="rlabels">
+          <span class="rlbl">Least concern</span>
+          <span class="rlbl">Near threatened</span>
+          <span class="rlbl">Vulnerable</span>
+          <span class="rlbl">Endangered</span>
+          <span class="rlbl">Extinct</span>
+        </div>
+        <p class="iucn-note">${sp.iucnNote} <em style="color:var(--hint)">${sp.rarityJustification||''}</em></p>
+
+        ${buildRelatedTree(sp, cType)}
+
+        <div class="sgrid">
+          <div class="sblock">
+            <div class="slabel">Wild population</div>
+            <div class="sval">${sp.wildPopulation}</div>
+            <span class="trendchip ${tc(sp.populationTrend)}">${sp.populationTrend}</span>
+          </div>
+          <div class="sblock"><div class="slabel">Endemic to</div><div class="sval" style="font-size:13px;font-weight:400">${sp.endemicTo}</div></div>
+          <div class="sblock"><div class="slabel">Known threats</div><div class="sval">${sp.threatsCount}</div></div>
+        </div>
+
+        ${threats?`<div class="threats-wrap"><div class="sec-lbl">Threats</div>${threats}</div>`:''}
+        ${predators?`<div class="predators-wrap"><div class="sec-lbl">Predators</div>${predators}</div>`:''}
+
+        <div class="igrid2">
+          <div class="iblock"><div class="ilabel">${regionLabel}</div><div class="ival">${regionVal}</div></div>
+          <div class="iblock"><div class="ilabel">Habitat</div><div class="ival">${sp.habitat||'—'}</div></div>
+        </div>
+
+        ${animalExtra}
+
+        <div class="divider"></div>
+        <div class="sec-lbl" style="margin-bottom:10px">${isA?'Care & behavior':'Care guide'}</div>
+        <div class="cgrid">
+          ${(sp.careItems||[]).map(c=>`
+            <div class="citem">
+              <div class="cicon">${c.icon}</div>
+              <div class="cname">${c.name}</div>
+              <div class="cdetail">${c.detail}</div>
+            </div>`).join('')}
+        </div>
+        <div class="ctip ${cType}">${sp.careTip}</div>
+
+        <div class="divider"></div>
+        <div class="sec-lbl" style="margin-bottom:10px">Where it's found</div>
+        ${buildMapHTML(sp, cType)}
+
+        <div class="divider"></div>
+        <div class="sec-lbl" style="margin-bottom:10px">Sources</div>
+        <div class="sources-wrap">
+          ${(sp.sources||[]).map(s=>`<a href="${s.url}" target="_blank" rel="noopener" class="source-link"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span class="source-link-name">${s.name}</span><span class="source-link-type">${s.type}</span></a>`).join('')}
+        </div>
+      </div>`;
+
+    document.getElementById('resultDiv').style.display='block';
+    document.getElementById('resultDiv').scrollIntoView({behavior:'smooth',block:'nearest'});
+
+    // Fetch species photo via Anthropic API (bypasses browser CSP — server can reach Wikimedia)
+    if (!isPhoto && sp.wikiFile) {
+      setTimeout(async () => {
+        const el = document.getElementById(heroId);
+        if (!el) return;
+        const f = sp.wikiFile.replace(/ /g, '_');
+        let wikiUrl = null;
+        if (typeof SparkMD5 !== 'undefined') {
+          const hash = SparkMD5.hash(f);
+          const ext = f.split('.').pop().toLowerCase();
+          const base = 'https://upload.wikimedia.org/wikipedia/commons/thumb/'
+            + hash[0] + '/' + hash[0] + hash[1] + '/' + f + '/800px-' + f;
+          wikiUrl = (ext === 'svg') ? base + '.png' : base;
+        }
+        if (!wikiUrl) return;
+        try {
+          // Use Anthropic API with url_to_fetch tool to retrieve and base64-encode image
+          const resp = await fetch('https://api.anthropic.com/v1/messages', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              model: 'claude-haiku-4-5-20251001',
+              max_tokens: 2048,
+              tools: [{
+                name: 'url_to_fetch',
+                description: 'Fetches a URL and returns its content',
+                input_schema: { type: 'object', properties: { url: { type: 'string' } }, required: ['url'] }
+              }],
+              system: 'You fetch image URLs and return their base64 content. When given a URL, use the url_to_fetch tool to retrieve it, then respond ONLY with a raw JSON object (no markdown): {"mime":"image/jpeg","b64":"..."} where b64 is the base64-encoded image bytes.',
+              messages: [{ role: 'user', content: 'Fetch this image and return it as base64 JSON: ' + wikiUrl }]
+            })
+          });
+          const data = await resp.json();
+          // Look for tool result content or text content
+          let b64 = null, mime = 'image/jpeg';
+          for (const block of (data.content || [])) {
+            if (block.type === 'tool_result' || block.type === 'text') {
+              const txt = block.type === 'text' ? block.text : JSON.stringify(block.content);
+              const m = txt.match(/"b64"\s*:\s*"([A-Za-z0-9+/=]+)"/);
+              const mim = txt.match(/"mime"\s*:\s*"([^"]+)"/);
+              if (m) { b64 = m[1]; if (mim) mime = mim[1]; break; }
+            }
+          }
+          if (b64) {
+            el.style.fontSize = '0';
+            el.innerHTML = '';
+            const img = document.createElement('img');
+            img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;position:absolute;top:0;left:0;';
+            img.src = 'data:' + mime + ';base64,' + b64;
+            const cred = document.createElement('div');
+            cred.className = 'sp-hero-credit';
+            cred.textContent = 'Photo: Wikimedia Commons (CC BY-SA)';
+            el.appendChild(img);
+            el.appendChild(cred);
+          }
+        } catch(e) {
+          console.log('[Fieldbook] photo proxy failed:', e.message);
+        }
+      }, 200);
+    }
+
+  }catch(e){
+    showErr('Error: '+e.message);
+  }finally{
+    btn.disabled=false;
+    document.getElementById('loadingDiv').style.display='none';
+  }
+}
+
+
+
+// Inline world map — renders instantly, zero network requests
+
+function wikiThumbUrl(filename, px) {
+  if (!filename || typeof SparkMD5 === 'undefined') return null;
+  const f = filename.replace(/ /g,'_');
+  const hash = SparkMD5.hash(f);
+  const ext = f.split('.').pop().toLowerCase();
+  const base = 'https://upload.wikimedia.org/wikipedia/commons/thumb/'
+    + hash[0] + '/' + hash[0]+hash[1] + '/' + f + '/' + px + 'px-' + f;
+  return ext === 'svg' ? base + '.png' : base;
+}
+
+// Generate a consistent hue from species name
+function speciesHue(name) {
+  let h = 0;
+  for (let i = 0; i < (name||'').length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
+  return h;
+}
+
+// Beautiful species tile — large emoji on rich gradient, looks intentional
+function speciesTile(name, emoji, hue, w, h) {
+  const c1 = `hsl(${hue},60%,32%)`;
+  const c2 = `hsl(${(hue+40)%360},55%,18%)`;
+  const br = 8;
+  // Decorative dots pattern for texture
+  const dots = Array.from({length:6},(_,i)=>{
+    const dx=((i*137)%w), dy=((i*97+30)%h);
+    return `<circle cx="${dx}" cy="${dy}" r="${2+i%3}" fill="white" opacity="0.06"/>`;
+  }).join('');
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" style="border-radius:${br}px;display:block;flex-shrink:0;">
+    <defs>
+      <linearGradient id="tg${Math.round(hue)}${w}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${c1}"/>
+        <stop offset="100%" stop-color="${c2}"/>
+      </linearGradient>
+    </defs>
+    <rect width="${w}" height="${h}" rx="${br}" fill="url(#tg${Math.round(hue)}${w})"/>
+    ${dots}
+    <text x="${w/2}" y="${h/2+2}" text-anchor="middle" dominant-baseline="central"
+      font-size="${Math.round(Math.min(w,h)*0.58)}">${emoji||'🌿'}</text>
+  </svg>`;
+}
+
+// Build photo element — real image with SVG fallback
+function speciesPhoto(wikiFile, name, emoji, hue, w, h, border) {
+  const tile = speciesTile(name, emoji, hue, w, h);
+  if (!wikiFile || typeof SparkMD5 === 'undefined') return tile;
+  const f = wikiFile.replace(/ /g,'_');
+  const hash = SparkMD5.hash(f);
+  const ext = f.split('.').pop().toLowerCase();
+  const base = 'https://upload.wikimedia.org/wikipedia/commons/thumb/'
+    + hash[0]+'/'+hash[0]+hash[1]+'/'+f+'/'+w+'px-'+f;
+  const url = ext==='svg' ? base+'.png' : base;
+  // img with onerror SVG fallback — works outside claude.ai, falls back inside
+  const escapedTile = tile.replace(/"/g,"'").replace(/`/g,'\\`');
+  return `<img src="${url}" width="${w}" height="${h}"
+    style="object-fit:cover;border-radius:${Math.min(w,h)*0.18}px;border:${border};display:block;flex-shrink:0;"
+    onerror="this.outerHTML=\`${escapedTile}\`">`;
+}
+
+
+function buildRelatedTree(sp, type) {
+  // treeNodes: array of ancestor levels from newest→oldest
+  // each node has siblings[] = species that branch off at that level
+  const treeNodes = sp.treeNodes || [];
+  const isPlant   = type === 'plant';
+
+  function trunc(s,n){return s&&s.length>n?s.slice(0,n-1)+'…':(s||'');}
+
+  // ── Collect ALL leaf species in display order ─────────────────────────────
+  // Structure (top to bottom):
+  //   - For each treeNode (newest first): its siblings listed as leaves
+  //   - The identified species always present
+  // This mirrors the scientific cladogram: tightest clade at top, widest at bottom
+
+  // Build flat leaf list: identified species + all siblings from all nodes
+  const allLeaves = [];
+
+  // Identified species first (top)
+  allLeaves.push({
+    name: sp.commonName||'', scientificName: sp.scientificName||'',
+    wikiFile: sp.wikiFile, emoji: sp.emoji||'🌿', _self: true, _nodeIdx: -1
+  });
+
+  // Then each treeNode's siblings (top = newest clade = most related)
+  treeNodes.forEach((node, ni) => {
+    (node.siblings||[]).forEach(sib => {
+      allLeaves.push({...sib, _self:false, _nodeIdx: ni});
+    });
+  });
+
+  const N = allLeaves.length;
+
+  // ── Clade colors — one per treeNode level ─────────────────────────────────
+  const PALETTES = isPlant
+    ? ['#4aaa18','#2a8a30','#1a6a40','#0a5050','#085870','#066090','#0055aa','#3344cc']
+    : ['#cc44aa','#8822cc','#4444cc','#1a6acc','#1a88aa','#1aaa60','#44aa20','#88aa10'];
+  const SELF_COL = isPlant ? '#66dd22' : '#ee44ff';
+
+  // ── Layout — like the scientific paper figure ─────────────────────────────
+  const ROW_H    = 38;   // vertical spacing per leaf — tight like the paper
+  const PAD_T    = 20;
+  const PAD_B    = 40;
+  // Left zone: nested brackets. Right zone: photo + name
+  const PHOTO_W  = 52;   // small circular photo
+  const NAME_W   = 200;  // name text area
+  // Bracket zone: each clade column is 55px wide, leftmost = oldest/widest
+  const N_CLADES = Math.max(treeNodes.length, 1);
+  const BRK_STEP = 52;
+  const ROOT_X   = 28;   // root stub starts here
+  const TIP_X    = ROOT_X + N_CLADES * BRK_STEP + 20;
+  const W        = TIP_X + PHOTO_W + 16 + NAME_W + 20;
+  const H        = PAD_T + N * ROW_H + PAD_B;
+
+  const ly = i => PAD_T + i * ROW_H + ROW_H/2;
+  // Bracket x for each clade: clade 0 = most recent = rightmost bracket
+  const bx = ci => ROOT_X + (N_CLADES - ci) * BRK_STEP;
+
+  // ── Which leaves does each clade bracket? ────────────────────────────────
+  // Clade ci brackets: identified species + all sibling leaves from nodes 0..ci
+  function cladeLeaves(ci) {
+    const indices = [0]; // identified species always included
+    treeNodes.slice(0, ci+1).forEach((node, ni) => {
+      allLeaves.forEach((lf, li) => {
+        if (lf._nodeIdx === ni) indices.push(li);
+      });
+    });
+    return [Math.min(...indices), Math.max(...indices)];
+  }
+
+  const treeId = 'tree_'+Math.random().toString(36).slice(2,8);
+
+  // ── Build SVG ─────────────────────────────────────────────────────────────
+  let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"
+    style="position:absolute;top:0;left:0;width:${W}px;height:${H}px;pointer-events:none;overflow:visible;">`;
+
+  // Draw bracket for each clade (newest=rightmost, oldest=leftmost)
+  treeNodes.forEach((node, ci) => {
+    const col = PALETTES[ci % PALETTES.length];
+    const x   = bx(ci);
+    const [s1,s2] = cladeLeaves(ci);
+    const topY = ly(s1), botY = ly(s2), midY = (topY+botY)/2;
+
+    // Vertical bar
+    svg += `<line x1="${x}" y1="${topY}" x2="${x}" y2="${botY}"
+      stroke="${col}" stroke-width="2.2" stroke-linecap="square"/>`;
+
+    // Horizontal stubs to tip for each leaf NOT in a tighter clade
+    for (let li=s1; li<=s2; li++) {
+      let inTighter = false;
+      for (let ci2=0; ci2<ci; ci2++) {
+        const [ts1,ts2]=cladeLeaves(ci2);
+        if(li>=ts1&&li<=ts2){inTighter=true;break;}
+      }
+      if (!inTighter) {
+        svg += `<line x1="${x}" y1="${ly(li)}" x2="${TIP_X}" y2="${ly(li)}"
+          stroke="${col}" stroke-width="2.2" stroke-linecap="square"/>`;
+      }
+    }
+
+    // Connector from this bar to inner bar at span midpoint
+    if (ci < N_CLADES-1) {
+      const [ns1,ns2] = cladeLeaves(ci+1);
+      const nMidY = (ly(ns1)+ly(ns2))/2;
+      svg += `<line x1="${x}" y1="${nMidY}" x2="${bx(ci+1)}" y2="${nMidY}"
+        stroke="${col}" stroke-width="2.2" stroke-linecap="square"/>`;
+    }
+
+    // Clade label — floats to the left of bar, italic, colored
+    svg += `<text x="${x-6}" y="${midY-7}" text-anchor="end"
+      font-size="11" font-weight="700" font-style="italic" fill="${col}"
+      font-family="DM Sans,sans-serif">${trunc(node.name||'',20)}</text>`;
+    svg += `<text x="${x-6}" y="${midY+7}" text-anchor="end"
+      font-size="9" fill="${col}" opacity="0.8"
+      font-family="DM Sans,sans-serif">${trunc(node.timeAgo||'',16)}</text>`;
+  });
+
+  // Root stub extending left from outermost clade
+  if (treeNodes.length > 0) {
+    const outerX = bx(N_CLADES-1);
+    const [rs1,rs2] = cladeLeaves(N_CLADES-1);
+    const rootY = (ly(rs1)+ly(rs2))/2;
+    svg += `<line x1="${ROOT_X}" y1="${rootY}" x2="${outerX}" y2="${rootY}"
+      stroke="${PALETTES[(N_CLADES-1)%PALETTES.length]}" stroke-width="2.2"/>`;
+    svg += `<text x="${ROOT_X-2}" y="${rootY+4}" text-anchor="end"
+      font-size="9" fill="#888" font-family="DM Sans,sans-serif">Root</text>`;
+  }
+
+  // Tip stubs for identified species
+  svg += `<line x1="${TIP_X}" y1="${ly(0)}" x2="${TIP_X+10}" y2="${ly(0)}"
+    stroke="${SELF_COL}" stroke-width="2.5" stroke-linecap="round"/>`;
+
+  // ANCESTORS → axis
+  svg += `<text x="${ROOT_X}" y="${H-10}" font-size="8.5" fill="#666"
+    font-family="DM Sans,sans-serif" font-weight="600">ANCESTORS</text>`;
+  svg += `<line x1="${ROOT_X+76}" y1="${H-14}" x2="${TIP_X-10}" y2="${H-14}"
+    stroke="#555" stroke-width="1"/>`;
+  svg += `<polygon points="${TIP_X-10},${H-17} ${TIP_X-4},${H-14} ${TIP_X-10},${H-11}"
+    fill="#555"/>`;
+  svg += `<text x="${TIP_X}" y="${H-10}" font-size="8.5" fill="#666"
+    font-family="DM Sans,sans-serif" font-weight="600">PRESENT-DAY SPECIES</text>`;
+
+  svg += '</svg>';
+
+  // ── HTML photo + label rows (right side) ──────────────────────────────────
+  const rows = allLeaves.map((lf, li) => {
+    const top    = PAD_T + li*ROW_H;
+    const isSelf = lf._self;
+    const ci     = lf._nodeIdx;
+    const col    = isSelf ? SELF_COL : (ci >= 0 ? PALETTES[ci%PALETTES.length] : '#aaa');
+    const idx    = li;
+
+    const hue = speciesHue(lf.name);
+    let photoHtml;
+    if (isSelf && window._identifiedPhotoSrc) {
+      photoHtml = `<img src="${window._identifiedPhotoSrc}" width="${PHOTO_W}" height="${ROW_H-8}"
+        style="object-fit:cover;border-radius:6px;border:2px solid ${col};flex-shrink:0;display:block;">`;
+    } else {
+      photoHtml = speciesPhoto(lf.wikiFile, lf.name, lf.emoji, hue, PHOTO_W, ROW_H-8, `2px solid ${col}`);
+    }
+    const ph = `<div id="${treeId}_ph_${idx}" style="flex-shrink:0;">${photoHtml}</div>`;
+    const img = '';
+
+    return `<div style="position:absolute;top:${top}px;left:${TIP_X+14}px;
+      height:${ROW_H}px;display:flex;align-items:center;gap:10px;">
+      <div style="position:relative;width:${PHOTO_W}px;height:${ROW_H}px;flex-shrink:0;">
+        ${ph}${img}
+        ${isSelf?`<div style="position:absolute;top:0;right:-2px;background:${SELF_COL};
+          color:#111;font-size:6px;font-weight:900;padding:1px 3px;border-radius:3px;">YOU</div>`:''}
+      </div>
+      <div style="line-height:1.25;">
+        <div style="font-size:${isSelf?13:12}px;font-weight:${isSelf?700:500};
+          color:${isSelf?SELF_COL:'#dde'};">${trunc(lf.name||'',22)}</div>
+        <div style="font-size:9px;font-style:italic;color:#778;">${trunc(lf.scientificName||'',26)}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // No async loading needed — placeholders are pre-rendered SVGs
+
+  const DARK='#0f0f1e';
+  return `<div class="sec-lbl" style="margin-bottom:10px;">Evolutionary Tree</div>
+<div style="background:${DARK};border-radius:var(--r);margin-bottom:1rem;overflow-x:auto;">
+  <div id="${treeId}" style="position:relative;width:${W}px;height:${H}px;min-width:500px;">
+    ${svg}${rows}
+  </div>
+</div>`;
+}
+
+function buildMapHTML(sp, type){
+  const regions = sp.mapRegions || [];
+  const color = type === 'plant' ? '#2e6b0a' : '#0d4f9a';
+  const fillRgb = type === 'plant' ? '46,107,10' : '13,79,154';
+  const containerId = 'map_' + Math.random().toString(36).slice(2);
+
+  // Build the map asynchronously using D3 + TopoJSON
+  setTimeout(async () => {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    try {
+      // Load D3 and TopoJSON if not already loaded
+      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js');
+      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js');
+
+      const W = el.clientWidth || 700, H = Math.round(W * 0.5);
+      el.style.height = H + 'px';
+
+      // Fetch world topology
+      const topo = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(r => r.json());
+      const land = topojson.feature(topo, topo.objects.land);
+      const countries = topojson.feature(topo, topo.objects.countries);
+
+      // Natural Earth projection fitted to container
+      const proj = d3.geoNaturalEarth1()
+        .fitExtent([[0, 0], [W, H]], {type:'Sphere'});
+      const path = d3.geoPath().projection(proj);
+
+      const svg = d3.select(el).append('svg')
+        .attr('width', W).attr('height', H)
+        .style('display', 'block');
+
+      // Ocean
+      svg.append('rect').attr('width', W).attr('height', H).attr('fill', '#c8dff0');
+
+      // Land
+      svg.append('path').datum(land)
+        .attr('d', path)
+        .attr('fill', '#e8e4da')
+        .attr('stroke', '#b0a898')
+        .attr('stroke-width', 0.4);
+
+      // Collect label positions so we can push overlapping ones apart
+      const labelData = [];
+
+      // For each region: build a circle geodesic and clip to land
+      regions.forEach((r, i) => {
+        const radiusKm = r.radiusKm || r.zoom * 80 || 400;
+        const radiusDeg = radiusKm / 111.32; // approx degrees
+        const circleGen = d3.geoCircle().center([r.lng, r.lat]).radius(radiusDeg);
+        const circle = circleGen();
+
+        // Clip circle to land using SVG clipPath
+        const clipId = 'lc_' + containerId + '_' + i;
+        const defs = svg.append('defs');
+
+        // Land clip path
+        defs.append('clipPath').attr('id', clipId)
+          .append('path').datum(land).attr('d', path);
+
+        // Highlight fill — clipped to land
+        svg.append('path')
+          .datum(circle)
+          .attr('d', path)
+          .attr('clip-path', 'url(#' + clipId + ')')
+          .attr('fill', 'rgba(' + fillRgb + ',0.38)')
+          .attr('stroke', color)
+          .attr('stroke-width', 1.5)
+          .attr('stroke-dasharray', '5 3');
+
+        // Centre dot
+        const [cx, cy] = proj([r.lng, r.lat]);
+        svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 4.5)
+          .attr('fill', color).attr('stroke', 'white').attr('stroke-width', 2);
+
+        // Store label positions for later — we'll place after all dots collected
+        labelData.push({cx, cy, name: r.name});
+      });
+
+      // ── Place labels with simple overlap-push algorithm ──
+      const FONT = 11, PAD = 4, LH = 14;
+      // Estimate text width (rough: 6.5px per char at font-size 11)
+      labelData.forEach(d => { d.tw = d.name.length * 6.5; });
+      // Assign initial offset side based on horizontal position
+      labelData.forEach(d => {
+        d.side = d.cx > W * 0.80 ? -1 : 1; // -1=left, 1=right
+        d.lx = d.cx + d.side * 10;
+        d.ly = d.cy + 4;
+        d.anchor = d.side === 1 ? 'start' : 'end';
+      });
+      // Simple iterative push: sort by y, nudge overlapping labels
+      for (let pass = 0; pass < 5; pass++) {
+        for (let a = 0; a < labelData.length; a++) {
+          for (let b = a + 1; b < labelData.length; b++) {
+            const da = labelData[a], db = labelData[b];
+            const dx = Math.abs(da.lx - db.lx);
+            const dy = Math.abs(da.ly - db.ly);
+            // If boxes overlap (rough bounding box check)
+            if (dx < (da.tw + db.tw) / 2 + PAD && dy < LH + PAD) {
+              const push = (LH + PAD - dy) / 2 + 1;
+              if (da.ly <= db.ly) { da.ly -= push; db.ly += push; }
+              else                { da.ly += push; db.ly -= push; }
+            }
+          }
+        }
+      }
+      // Draw leader lines + labels
+      labelData.forEach(d => {
+        // Leader line from dot to label
+        svg.append('line')
+          .attr('x1', d.cx).attr('y1', d.cy)
+          .attr('x2', d.lx).attr('y2', d.ly)
+          .attr('stroke', 'white').attr('stroke-width', 2).attr('opacity', 0.6);
+        svg.append('line')
+          .attr('x1', d.cx).attr('y1', d.cy)
+          .attr('x2', d.lx).attr('y2', d.ly)
+          .attr('stroke', color).attr('stroke-width', 1);
+        // Label with white stroke for legibility
+        svg.append('text')
+          .attr('x', d.lx).attr('y', d.ly)
+          .attr('font-size', FONT).attr('font-family', 'DM Sans, sans-serif')
+          .attr('font-weight', '700').attr('fill', color)
+          .attr('text-anchor', d.anchor)
+          .attr('paint-order', 'stroke')
+          .attr('stroke', 'white').attr('stroke-width', 3)
+          .text(d.name);
+      });
+
+      // Attribution
+      svg.append('text')
+        .attr('x', W - 5).attr('y', H - 5)
+        .attr('font-size', 9.5).attr('font-family', 'DM Sans, sans-serif')
+        .attr('fill', 'rgba(0,0,0,0.45)').attr('text-anchor', 'end')
+        .text('Map: Natural Earth | CC BY-SA 3.0');
+
+    } catch(e) {
+      el.innerHTML = '<div style="padding:1rem;color:var(--muted);font-size:13px;">Map unavailable</div>';
+      console.error('Map error', e);
+    }
+  }, 50);
+
+  const chips = regions.length > 1
+    ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px;">' + regions.map(r => '<span style="font-size:13px;padding:4px 12px;background:var(--surface2);border:0.5px solid var(--border);border-radius:20px;color:var(--muted);font-family:\'DM Sans\',sans-serif;">&#x1F4CD; ' + r.name + '</span>').join('') + '</div>'
+    : '';
+
+  return '<div id="' + containerId + '" style="width:100%;min-height:220px;border-radius:var(--r);overflow:hidden;border:0.5px solid var(--border);background:#c8dff0;margin-bottom:0.5rem;"></div>' + chips;
+}
+
+function md5(str) {
+  function safeAdd(x,y){var l=(x&0xFFFF)+(y&0xFFFF);return(((x>>16)+(y>>16)+(l>>16))<<16)|(l&0xFFFF);}
+  function rol(n,c){return(n<<c)|(n>>>(32-c));}
+  function cmn(q,a,b,x,s,t){return safeAdd(rol(safeAdd(safeAdd(a,q),safeAdd(x,t)),s),b);}
+  function ff(a,b,c,d,x,s,t){return cmn((b&c)|(~b&d),a,b,x,s,t);}
+  function gg(a,b,c,d,x,s,t){return cmn((b&d)|(c&~d),a,b,x,s,t);}
+  function hh(a,b,c,d,x,s,t){return cmn(b^c^d,a,b,x,s,t);}
+  function ii(a,b,c,d,x,s,t){return cmn(c^(b|~d),a,b,x,s,t);}
+  function str2words(s){var w=new Array(Math.ceil((s.length+8)/64)*16).fill(0);for(var i=0;i<s.length;i++)w[i>>2]|=(s.charCodeAt(i)&0xff)<<((i&3)*8);w[s.length>>2]|=0x80<<((s.length&3)*8);w[w.length-2]=s.length*8;return w;}
+  var M=str2words(str),a=1732584193,b=-271733879,c=-1732584194,d=271733878;
+  for(var i=0;i<M.length;i+=16){
+    var A=a,B=b,C=c,D=d;
+    a=ff(a,b,c,d,M[i],7,-680876936);d=ff(d,a,b,c,M[i+1],12,-389564586);c=ff(c,d,a,b,M[i+2],17,606105819);b=ff(b,c,d,a,M[i+3],22,-1044525330);
+    a=ff(a,b,c,d,M[i+4],7,-176418897);d=ff(d,a,b,c,M[i+5],12,1200080426);c=ff(c,d,a,b,M[i+6],17,-1473231341);b=ff(b,c,d,a,M[i+7],22,-45705983);
+    a=ff(a,b,c,d,M[i+8],7,1770035416);d=ff(d,a,b,c,M[i+9],12,-1958414417);c=ff(c,d,a,b,M[i+10],17,-42063);b=ff(b,c,d,a,M[i+11],22,-1990404162);
+    a=ff(a,b,c,d,M[i+12],7,1804603682);d=ff(d,a,b,c,M[i+13],12,-40341101);c=ff(c,d,a,b,M[i+14],17,-1502002290);b=ff(b,c,d,a,M[i+15],22,1236535329);
+    a=gg(a,b,c,d,M[i+1],5,-165796510);d=gg(d,a,b,c,M[i+6],9,-1069501632);c=gg(c,d,a,b,M[i+11],14,643717713);b=gg(b,c,d,a,M[i],20,-373897302);
+    a=gg(a,b,c,d,M[i+5],5,-701558691);d=gg(d,a,b,c,M[i+10],9,38016083);c=gg(c,d,a,b,M[i+15],14,-660478335);b=gg(b,c,d,a,M[i+4],20,-405537848);
+    a=gg(a,b,c,d,M[i+9],5,568446438);d=gg(d,a,b,c,M[i+14],9,-1019803690);c=gg(c,d,a,b,M[i+3],14,-187363961);b=gg(b,c,d,a,M[i+8],20,1163531501);
+    a=gg(a,b,c,d,M[i+13],5,-1444681467);d=gg(d,a,b,c,M[i+2],9,-51403784);c=gg(c,d,a,b,M[i+7],14,1735328473);b=gg(b,c,d,a,M[i+12],20,-1926607734);
+    a=hh(a,b,c,d,M[i+5],4,-378558);d=hh(d,a,b,c,M[i+8],11,-2022574463);c=hh(c,d,a,b,M[i+11],16,1839030562);b=hh(b,c,d,a,M[i+14],23,-35309556);
+    a=hh(a,b,c,d,M[i+1],4,-1530992060);d=hh(d,a,b,c,M[i+4],11,1272893353);c=hh(c,d,a,b,M[i+7],16,-155497632);b=hh(b,c,d,a,M[i+10],23,-1094730640);
+    a=hh(a,b,c,d,M[i+13],4,681279174);d=hh(d,a,b,c,M[i],11,-358537222);c=hh(c,d,a,b,M[i+3],16,-722521979);b=hh(b,c,d,a,M[i+6],23,76029189);
+    a=hh(a,b,c,d,M[i+9],4,-640364487);d=hh(d,a,b,c,M[i+12],11,-421815835);c=hh(c,d,a,b,M[i+15],16,530742520);b=hh(b,c,d,a,M[i+2],23,-995338651);
+    a=ii(a,b,c,d,M[i],6,-198630844);d=ii(d,a,b,c,M[i+7],10,1126891415);c=ii(c,d,a,b,M[i+14],15,-1416354905);b=ii(b,c,d,a,M[i+5],21,-57434055);
+    a=ii(a,b,c,d,M[i+12],6,1700485571);d=ii(d,a,b,c,M[i+3],10,-1894986606);c=ii(c,d,a,b,M[i+10],15,-1051523);b=ii(b,c,d,a,M[i+1],21,-2054922799);
+    a=ii(a,b,c,d,M[i+8],6,1873313359);d=ii(d,a,b,c,M[i+15],10,-30611744);c=ii(c,d,a,b,M[i+6],15,-1560198380);b=ii(b,c,d,a,M[i+13],21,1309151649);
+    a=ii(a,b,c,d,M[i+4],6,-145523070);d=ii(d,a,b,c,M[i+11],10,-1120210379);c=ii(c,d,a,b,M[i+2],15,718787259);b=ii(b,c,d,a,M[i+9],21,-343485551);
+    a=safeAdd(a,A);b=safeAdd(b,B);c=safeAdd(c,C);d=safeAdd(d,D);
+  }
+  return [a,b,c,d].map(n=>[0,8,16,24].map(s=>('0'+((n>>s)&0xff).toString(16)).slice(-2)).join('')).join('');
+}
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    if (document.querySelector('script[src="' + src + '"]')) { resolve(); return; }
+    const s = document.createElement('script');
+    s.src = src; s.onload = resolve; s.onerror = reject;
+    document.head.appendChild(s);
+  });
+}
+
+function showErr(msg){
+  document.getElementById('errDiv').textContent=msg;
+  document.getElementById('errDiv').style.display='block';
+}
+</script>
+</body>
+</html>
